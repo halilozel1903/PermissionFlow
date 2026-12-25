@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/halilozel1903/PermissionFlow/actions/workflows/ci.yml"><img src="https://github.com/halilozel1903/PermissionFlow/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://jitpack.io/#halilozel1903/PermissionFlow"><img src="https://jitpack.io/v/halilozel1903/PermissionFlow.svg" alt="JitPack"></a>
-  <img src="https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.4">
+  <img src="https://img.shields.io/badge/Kotlin-2.5-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.5">
   <img src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose">
   <img src="https://img.shields.io/badge/minSdk-24-3DDC84?logo=android&logoColor=white" alt="minSdk 24">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a>
@@ -28,6 +28,14 @@ Captured from the sample app on an Android emulator by CI. The sample fakes the 
 | Mixed statuses | Rationale sheet | Permanently denied | Dark mode |
 | :---: | :---: | :---: | :---: |
 | <img src="docs/screenshots/overview-light.png" alt="Camera allowed, location denied, notifications blocked" width="260"> | <img src="docs/screenshots/rationale-light.png" alt="Rationale bottom sheet with Allow and Not now" width="260"> | <img src="docs/screenshots/denied-light.png" alt="Permanently denied card with an Open settings button" width="260"> | <img src="docs/screenshots/rationale-dark.png" alt="Rationale sheet in dark mode" width="260"> |
+
+<details>
+<summary>More screens in dark mode</summary>
+<br>
+
+<img src="docs/screenshots/denied-dark.png" alt="Permanently denied card with an Open settings button, in dark mode" width="260"> <img src="docs/screenshots/overview-dark.png" alt="Camera allowed, location denied, notifications blocked, in dark mode" width="260">
+
+</details>
 
 ## Why
 
@@ -72,9 +80,9 @@ Then the dependency:
 
 ```kotlin
 dependencies {
-    implementation("com.github.halilozel1903.PermissionFlow:permissionflow:1.0.0")
+    implementation("com.github.halilozel1903.PermissionFlow:permissionflow:1.1.0")
     // Pure Kotlin state machine and API level mapping only (for JVM/KMP modules):
-    // implementation("com.github.halilozel1903.PermissionFlow:permissionflow-core:1.0.0")
+    // implementation("com.github.halilozel1903.PermissionFlow:permissionflow-core:1.1.0")
 }
 ```
 
@@ -249,9 +257,20 @@ adb shell am start -n io.github.halilozel1903.permissionflow.sample/.MainActivit
 | `permissionflow` | Android: Compose states, `PermissionGate`, rationale sheet, cards, Settings helpers, `Flow` API and `PermissionRequester` |
 | `sample` | Camera, location and notification cards with fake scenes for screenshots |
 
+## Requirements
+
+- Android with `minSdk` 24 or higher
+- `compileSdk` 37.1 or higher (Compose BOM 2026.12 asks for it)
+- For the pure Kotlin module: any JVM or Android project on Java 17
+- To build this repository: JDK 17 or newer and Android SDK 37.2; the Gradle wrapper downloads the rest
+
 ## Tech stack
 
-Kotlin 2.4 · AGP 9.4 with built-in Kotlin · Gradle 9.6 · Jetpack Compose (BOM 2026.09) · Material 3 · Activity Result API · Lifecycle Compose · Coroutines & Flow · GitHub Actions
+Kotlin 2.5 · AGP 9.5 with built-in Kotlin · Gradle 9.9 · Jetpack Compose (BOM 2026.12) · Material 3 · Activity Result API · Lifecycle Compose · Coroutines & Flow · GitHub Actions
+
+## Contributing
+
+Issues and pull requests are welcome. Please run `./gradlew test` before opening a PR.
 
 ## License
 
